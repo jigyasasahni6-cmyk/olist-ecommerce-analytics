@@ -1,121 +1,171 @@
-# olist-ecommerce-analytics
-End-to-end e-commerce data analytics project using PostgreSQL, SQL, Python and Tableau to explore business performance, customer behavior and retention.
 # E-Commerce Multi-Vendor Operations & Customer Intelligence
 
-An end-to-end data analytics project exploring business performance, customer purchasing behaviour, seller performance and delivery operations using the Brazilian Olist E-Commerce dataset.
+An end-to-end e-commerce analytics project using PostgreSQL, SQL and Python to investigate marketplace performance, customer purchasing behaviour, seller performance and delivery operations.
 
-# Project status: In Progress
+**Project Status:** In Progress
 
-# Project Overview
-Olist is a Brazilian e-commerce platform that connects multiple sellers with customers. This project uses Olist's historical e-commerce data to investigate operational performance and customer behaviour through data analysis.
+---
 
-The goal is to transform raw transactional data into meaningful business insights using PostgreSQL, SQL and Python, and eventually present the findings through an interactive dashboard.
+## Project Overview
 
-# Business Objectives
-This project aims to explore five key areas:
+Olist is a Brazilian e-commerce platform that connects multiple sellers with customers. This project uses the Brazilian E-Commerce Public Dataset by Olist to explore historical marketplace transactions and uncover insights into business performance and customer behaviour.
 
-Revenue and Sales Performance: Understand sales trends, revenue patterns and order distribution.
+The project follows an end-to-end analytics workflow, transforming raw transactional data into structured information, analysing business performance through SQL, and developing further insights using Python and data visualisation.
 
-Customer Behaviour: Analyse purchasing frequency, recency, order value and customer segments.
+The ultimate goal is to demonstrate how data analytics can support operational improvements, customer retention strategies and informed business decision-making.
 
-Seller Performance: Evaluate seller activity and performance across the marketplace.
+## Business Objectives
 
-Delivery and Operations: Investigate delivery times, delays and order-status patterns.
+The project focuses on five key business areas:
 
-Customer Retention: Identify customer segments that may require retention attention using transactional behaviour and clearly defined risk indicators.
+**1. Revenue and Sales Performance**
+- Analyse monthly sales trends and order distribution.
+- Identify high-performing product categories.
+- Examine average order value and revenue patterns.
 
-# Dataset
-The project uses the Brazilian E-Commerce Public Dataset by Olist.
+**2. Customer Behaviour**
+- Understand customer purchasing frequency and order value.
+- Analyse recency, frequency and monetary behaviour.
+- Identify patterns in repeat purchasing.
 
-The dataset contains multiple interconnected tables covering:
+**3. Seller Performance**
+- Evaluate seller activity and sales contribution.
+- Compare seller performance across marketplace transactions.
 
-Orders
+**4. Delivery and Operations**
+- Analyse delivery timelines and estimated delivery performance.
+- Identify late deliveries and operational patterns.
+- Investigate the relationship between delivery performance and customer reviews.
 
-Customers
+**5. Customer Retention**
+- Explore repeat purchasing behaviour.
+- Identify customer groups that may require retention attention.
+- Develop customer retention insights using transactional behaviour.
 
-Order items
+*Note: The Olist dataset does not contain a direct customer churn label. Any future churn-related analysis will therefore require a clearly defined behavioural proxy rather than treating customers as having a confirmed churn status.*
 
-Products
+## Dataset
 
-Sellers
+**Brazilian E-Commerce Public Dataset by Olist**
 
-Payments
+Source: [Kaggle – Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
-Reviews
+The dataset contains nine interconnected tables covering:
 
-Geolocation
+- Customers
+- Sellers
+- Orders
+- Order items
+- Products
+- Payments
+- Reviews
+- Geolocation
+- Product category name translations
 
-Product category translations
+The data was organised into a relational PostgreSQL database to enable structured querying and analysis.
 
-The data is organised into a relational PostgreSQL database for structured querying and analysis.
+Raw dataset files are not included in this repository. Please download them from the original Kaggle source and refer to `data/README.md` for data organisation and setup guidance.
 
-Raw dataset files are not included in this repository. Refer to the dataset's original source for access.
+## Tools and Technologies
 
-# Tools and Technologies
-Database: PostgreSQL
+| Area | Tools |
+|---|---|
+| Database | PostgreSQL |
+| Database Management | pgAdmin |
+| Querying and Analysis | SQL |
+| Programming | Python |
+| Data Manipulation | Pandas, NumPy |
+| Data Visualisation | Matplotlib, Seaborn |
+| Dashboarding | Tableau |
+| Version Control | Git, GitHub |
 
-Querying: SQL
+## Project Workflow
 
-Programming: Python
+The project follows these stages:
 
-Data manipulation: Pandas, NumPy
+1. Dataset inspection and initial profiling.
+2. Relational database design and PostgreSQL data loading.
+3. Data validation and quality checks.
+4. Exploratory data analysis using SQL.
+5. Business analysis and insight generation using SQL.
+6. Python-based analysis and customer behaviour exploration.
+7. Customer segmentation and retention analysis.
+8. Data visualisation and dashboard development.
+9. Business recommendations and final documentation.
 
-Visualisation: Matplotlib, Seaborn
+## Current Progress
 
-Dashboarding: Tableau
+### Completed
 
-Version control: Git and GitHub
+- Repository and project folder structure.
+- Initial profiling of all nine source tables.
+- Relational database design and PostgreSQL setup.
+- SQL schema creation.
+- Data validation and quality checks.
+- Exploratory SQL analysis.
+- Business analysis covering sales, products, sellers, customers and delivery operations.
+- Documentation of SQL queries and findings.
 
-# Project Workflow
-Dataset inspection and data profiling
+### In Progress / Planned
 
-Relational database design and PostgreSQL data loading
+- Python-based exploratory analysis and data manipulation.
+- Further customer segmentation and retention analysis.
+- Data visualisation.
+- Interactive Tableau dashboard.
+- Final business recommendations and project documentation.
 
-Data validation and quality checks
+## Selected Business Findings
 
-SQL-based business analysis
+Initial SQL business analysis produced the following findings:
 
-Python-based data exploration and analysis
+- **Sales performance:** November 2017 recorded the highest monthly order volume in the analysed period, with 7,289 delivered orders.
+- **Product categories:** Health & Beauty generated the highest product sales among the top ten categories analysed, at 1,233,131.72.
+- **Seller performance:** The highest-selling seller in the analysed seller ranking generated 226,987.93 in product sales.
+- **Customer behaviour:** Approximately 97% of identified customers made only one delivered purchase, while 3% made repeat purchases.
+- **Delivery performance:** 91.89% of eligible delivered orders arrived on or before the estimated delivery date.
+- **Customer satisfaction:** Late deliveries had an average review score of 2.57, compared with 4.29 for on-time deliveries.
 
-Customer segmentation and retention analysis
+These findings describe the analysed historical dataset and are intended to guide further investigation. The relationship between delivery performance and review scores indicates an association, not proof of causation.
 
-Data visualisation and dashboard development
+*Monetary figures are presented in the dataset's reported units. Product sales figures exclude freight unless otherwise specified.*
 
-Business insights and recommendations
+## Repository Structure
 
-# Current Progress
-Repository and project structure initiated
+```text
+olist-ecommerce-analytics/
+│
+├── data/
+│   └── README.md
+│
+├── python/
+│   └── README.md
+│
+├── reports/
+│   ├── business_analysis.md
+│   ├── data_validation.md
+│   └── exploratory_analysis.md
+│
+├── sql/
+│   ├── 01_schema_creation.sql
+│   ├── 02_data_validation.sql
+│   ├── 03_exploratory_analysis.sql
+│   ├── 04_business_analysis.sql
+│   └── README.md
+│
+├── .gitignore
+└── README.md
+```
 
-Initial dataset profiling across the nine source tables
+## Expected Deliverables
 
-Database foundation and table relationships established
+- Documented SQL scripts for database creation, validation and business analysis.
+- Python scripts for data exploration and analysis.
+- Customer purchasing behaviour and retention insights.
+- Data visualisations and an interactive dashboard.
+- A final report containing key findings and business recommendations.
 
-Initial data-quality checks and validation
+## Project Objective
 
-SQL business analysis
+The objective of this project is to demonstrate the practical application of relational databases, SQL querying, Python-based analysis and data visualisation to solve business-oriented analytical problems.
 
-Python-based exploratory analysis
-
-Customer segmentation and retention analysis
-
-Dashboard development
-
-Final business recommendations and documentation
-
-# Repository Structure
-olist-ecommerce-analytics/ ├── README.md ├── requirements.txt ├── .gitignore ├── data/ ├── sql/ ├── python/ ├── visualisations/ ├── dashboard/ └── reports/
-
-# Expected Deliverables
-Documented SQL queries for business analysis
-
-Python scripts for data exploration and analysis
-
-Customer behaviour and retention insights
-
-Visualisations and an interactive dashboard
-
-A final report containing key findings and business recommendations
-
-# Project Objective
-The ultimate objective is to demonstrate how relational data, analytical querying and Python-based analysis can be combined to answer practical business questions and support data-driven decision-making.
-
+By connecting operational data with customer behaviour and marketplace performance, the project aims to translate transactional information into meaningful, actionable business insights.
