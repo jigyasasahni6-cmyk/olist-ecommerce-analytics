@@ -97,3 +97,20 @@ The validation process established that the nine Olist datasets were successfull
 This provided a structured foundation for exploratory analysis and subsequent business performance investigations.
 
 **Related file:** `sql/02_data_validation.sql`
+
+### Geolocation Data Quality
+
+The geolocation table contains **1,000,163 records** across five columns: ZIP code prefix, latitude, longitude, city, and state.
+
+**Findings:**
+- No missing values were identified in any of the five columns.
+- 128,174 duplicate combinations were identified when checking all five columns together.
+- All columns have appropriate data types: integer for ZIP code prefixes, double precision for coordinates, and character varying for city and state.
+
+**Handling decisions:**
+- No missing-value treatment was required.
+- Repeated combinations were retained in the source table rather than removed automatically.
+- The duplicate count should be interpreted as repeated location records, not necessarily invalid ZIP code mappings.
+- The original geolocation table was assessed directly in PostgreSQL to avoid loading more than one million records unnecessarily into Pandas.
+
+**Conclusion:** The geolocation table has complete values across its assessed fields, with repeated location combinations noted for documentation and further investigation if needed.
